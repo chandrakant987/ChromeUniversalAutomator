@@ -1,0 +1,63 @@
+{
+  "profiles": {
+    "UDISE_sample": {
+      "description": "Sample mapping for UDISE-like portal — replace selectors for your portal.",
+      "fields": [
+        { "name": "StudentName", "from": "StudentName", "selector": ["input[name='studentName']", "#studentName"], "preprocess": ["uppercase"] },
+        { "name": "DateOfBirth", "from": "DateOfBirth", "selector": ["input[name='dob']", "#dob"], "preprocess": ["formatDOB_ddmmyyyy"] },
+        { "name": "Aadhaar_last4", "from": "Aadhaar", "selector": ["input[name='aadhaar']", "#aadhaar"], "preprocess": ["last4"] },
+        { "name": "RollNumber", "from": "RollNumber", "selector": ["input[name='rollNo']", "#rollNumber"], "preprocess": [] },
+        { "name": "Class", "from": "Class", "selector": ["select[name='class']", "#classSelect"], "preprocess": [] }
+      ],
+      "resultRowSelector": "table.results tbody tr:first-child",
+      "resultFields": [
+        { "name": "StudentName", "index": 0 },
+        { "name": "RollNumber", "index": 1 },
+        { "name": "Class", "index": 2 },
+        { "name": "Result", "index": 3 }
+      ]
+    },
+    "FP": {
+      "description": "user",
+      "fields": [
+        {
+          "from": "facility",
+          "name": "facility",
+          "preprocess": [],
+          "selector": [
+            "[formcontrolname=\"facProvYN\"]"
+          ]
+        },
+        {
+          "from": "benefits",
+          "match": "label",
+          "multi": true,
+          "name": "benefits",
+          "preprocess": [],
+          "selector": [
+            "div.flex input[type=\"checkbox\"]"
+          ],
+          "type": "checkbox"
+        },
+        {
+          "from": "sld",
+          "name": "sld",
+          "preprocess": [],
+          "selector": [
+            "[formcontrolname=\"screenedForSld\"]"
+          ]
+        },
+        {
+          "from": "height",
+          "name": "height",
+          "preprocess": [],
+          "selector": [
+            "#height"
+          ]
+        }
+      ],
+      "resultFields": [],
+      "resultRowSelector": ""
+    }
+  }
+}

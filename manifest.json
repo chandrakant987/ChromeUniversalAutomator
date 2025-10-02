@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Student Form Automator (Updated)",
+  "version": "1.1",
+  "description": "Fill student forms from a bundled JSON and scrape/save results locally. Mapping-driven, with an in-page selector builder.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Student Automator"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

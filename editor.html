@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Student Automator — Mapping Editor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #111; }
+    body { margin: 12px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    h1 { font-size:18px; margin:0; }
+    .top-controls { display:flex; gap:8px; align-items:center; }
+    .cols { display:grid; grid-template-columns: 320px 1fr; gap:12px; margin-top:12px; }
+    #profilesPanel, #editorPanel { border:1px solid #ddd; padding:12px; border-radius:8px; background:#fff; }
+    .muted { color:#666; font-size:13px; }
+    #fields { max-height:62vh; overflow:auto; }
+    .field-row { padding:8px; border-radius:6px; border:1px solid #eee; margin-bottom:8px; display:block; }
+    .field-row .row-top { display:flex; gap:8px; }
+    .field-row .col { flex:1; min-width:0; }
+    .small { font-size:12px; color:#666; }
+    button { padding:6px 8px; font-size:13px; cursor:pointer; border-radius:6px; }
+    input, select, textarea { padding:6px; font-size:13px; width:100%; box-sizing:border-box; border:1px solid #ccc; border-radius:6px; }
+    .advanced { margin-top:8px; background:#fafafa; padding:8px; border-radius:6px; border:1px dashed #eee; }
+    .adv-row { display:flex; gap:8px; margin-bottom:6px; }
+    .candidate-list { margin-top:8px; font-size:13px; color:#333; }
+    .hint { font-size:12px; color:#888; }
+    #log { margin-top:8px; max-height:160px; overflow:auto; font-size:12px; border-top:1px dashed #eee; padding-top:8px; }
+    .field-actions { display:flex; gap:8px; margin-top:8px; }
+    .kbd { font-family: monospace; font-size:12px; background:#f2f2f2; padding:2px 6px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mapping Editor</h1>
+    <div class="top-controls">
+      <button id="saveBtn">Save</button>
+      <button id="importBtn">Import</button>
+      <button id="exportBtn">Export</button>
+      <button id="closeBtn">Close</button>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div id="profilesPanel">
+      <label class="small">Profile</label>
+      <select id="profilesSelect"></select>
+      <input id="profileName" placeholder="profile name" style="margin-top:8px;" />
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button id="newBtn">New</button>
+        <button id="deleteBtn">Delete</button>
+        <button id="addFieldBtn">Add Field</button>
+      </div>
+      <div style="margin-top:8px;">
+        <label class="small">Result row selector</label>
+        <input id="resultRowSelector" placeholder="e.g. table.results tbody tr:first-child" />
+      </div>
+      <div id="log" class="small"></div>
+    </div>
+
+    <div id="editorPanel">
+      <div id="fields" class="small muted">No profile selected</div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button id="testFillBtn">Test Fill</button>
+        <button id="testScrapeBtn">Test Scrape</button>
+        <button id="openStudentDataBtn">Preview Student Data</button>
+      </div>
+      <div id="studentPreview" style="margin-top:8px;"></div>
+      <div class="hint" style="margin-top:10px;">Advanced options are optional; leave blank to keep existing behavior.</div>
+    </div>
+  </div>
+
+  <input id="fileInput" type="file" accept=".json" style="display:none" />
+  <script src="editor.js"></script>
+</body>
+</html>

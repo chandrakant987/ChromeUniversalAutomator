@@ -1,0 +1,34 @@
+[
+  {
+    "stream": "SCIENCE",
+    "subjects": ["Biology","Chemistry"]
+  },
+  {
+    "facility":"Yes",
+    "benefits": ["Free Text Book", "Free Uniforms"],
+    "sld":"Yes",
+    "height":"150",
+    "distance":"4"
+  },
+  {
+    "district": "Nawada",
+    "gender": "Transgender",
+    "abled": "no"
+  },
+  {
+    "StudentName": "Amit Kumar",
+    "Aadhaar": "1234-5678-9012",
+    "DateOfBirth": "2008-05-03",
+    "FatherName": "Ramesh Kumar",
+    "RollNumber": "1023",
+    "Class": "11A"
+  },
+  {
+    "StudentName": "Priya Sharma",
+    "Aadhaar": "9876 5432 1012",
+    "DateOfBirth": "16-Aug-2009",
+    "FatherName": "Suresh Sharma",
+    "RollNumber": "1045",
+    "Class": "10B"
+  }
+]

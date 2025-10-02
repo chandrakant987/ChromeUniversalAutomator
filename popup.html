@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Automator</title>
+  <style>
+    body { font-family: Arial, sans-serif; width: 360px; padding: 10px; box-sizing: border-box; }
+    h3 { margin: 6px 0; font-size:16px; }
+    .tabs { display:flex; gap:6px; margin-bottom:8px; }
+    .tab { padding:6px 8px; border-radius:6px; background:#f0f0f0; cursor:pointer; font-size:13px; }
+    .tab.active { background:#1976d2; color:white; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    label { font-size:12px; display:block; margin-top:8px; }
+    select, input[type="text"], button { font-size:13px; padding:6px; width:100%; box-sizing:border-box; }
+    .row { display:flex; gap:8px; margin-top:8px; }
+    .row button { flex:1; }
+    #studentPreview { margin-top:8px; font-size:13px; max-height:120px; overflow:auto; border:1px solid #eee; padding:8px; background:#fafafa; }
+    #fields { margin-top:8px; border:1px solid #ddd; padding:8px; max-height:300px; overflow:auto; }
+    .field-row { display:grid; grid-template-columns: 1fr 1fr; gap:6px; align-items:center; margin-bottom:6px; }
+    .muted { color:#666; font-size:12px; margin-top:6px; }
+    .btn-ghost { background:#fff; border:1px solid #ccc; cursor:pointer; }
+    .btn-primary { background:#1976d2; color:#fff; border: none; cursor:pointer; }
+    .btn-danger { background:#d32f2f; color:#fff; border:none; cursor:pointer; }
+    .small { font-size:11px; color:#666; }
+    .candidate-item { font-family:monospace; }
+    #logArea { margin-top:8px; font-size:12px; color:#333; max-height:120px; overflow:auto; border-top:1px dashed #eee; padding-top:6px; }
+  </style>
+</head>
+<body>
+  <h3>Student Automator</h3>
+
+  <div class="tabs">
+    <div id="tabMain" class="tab active">Main</div>
+    <!-- <div id="tabEditor" class="tab">Mapping Editor</div> -->
+    <button id="openEditorWin" style="margin-top:8px;">Open Editor Window</button>
+  </div>
+
+  <div id="panelMain" class="panel active">
+    <label for="mappingSelect">Mapping (portal)</label>
+    <select id="mappingSelect"></select>
+
+    <label for="studentSelect">Select student</label>
+    <select id="studentSelect"></select>
+
+    <div id="studentPreview"><small>Select a student to preview fields.</small></div>
+
+    <div class="row">
+      <button id="fillBtn" class="btn-primary">Fill Form</button>
+      <button id="scrapeBtn">Scrape Result</button>
+    </div>
+
+    <div class="row">
+      <button id="exportBtn">Export CSV</button>
+      <button id="clearBtn" class="btn-danger">Clear Saved</button>
+    </div>
+
+    <div class="muted">All data remains local. Use Mapping Editor to configure/selectors.</div>
+  </div>
+
+  <!-- <div id="panelEditor" class="panel">
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label class="small">Profile</label>
+        <select id="profilesSelect"></select>
+      </div>
+      <div style="flex:1">
+        <label class="small">Profile name</label>
+        <input id="profileName" type="text" placeholder="profile name" />
+      </div>
+    </div>
+
+    <div style="display:flex; gap:6px; margin-top:8px;">
+      <button id="newProfile" class="btn-ghost">New</button>
+      <button id="saveProfile" class="btn-primary">Save</button>
+      <button id="deleteProfile" class="btn-danger">Delete</button>
+    </div>
+
+    <div style="display:flex; gap:6px; margin-top:8px; align-items:center;">
+      <button id="addField" class="btn-ghost">Add Field</button>
+      <button id="importBtn" class="btn-ghost">Import</button>
+      <button id="exportMapsBtn" class="btn-ghost">Export Maps</button>
+      <input id="fileInput" type="file" accept=".json" style="display:none" />
+    </div>
+
+    <div id="fields">
+      <div class="muted">No fields yet. Click "Add Field".</div>
+    </div>
+
+    <div style="margin-top:8px;">
+      <button id="testSelectorBtn" class="btn-ghost">Test Selected Selector</button>
+      <button id="testFillBtn" class="btn-primary">Test Fill (dry-run)</button>
+      <button id="testScrapeBtn" class="btn-ghost">Test Scrape (dry-run)</button>
+      <span id="testResult" class="small"></span>
+    </div>
+
+    <div id="logArea"></div>
+  </div> -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
