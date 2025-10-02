@@ -13,7 +13,41 @@ if (window.__studentAutomator_builder_injected) {
 function cssEscapeSimple(s) { return String(s).replace(/"/g, '\\"'); }
 function isElement(node) { return node && node.nodeType === 1; }
 function safeQueryAll(sel) { try { return Array.from(document.querySelectorAll(sel)); } catch (e) { return []; } }
-function triggerAngularEvents(element) { try { ['input','change','blur'].forEach(type => element.dispatchEvent(new Event(type, { bubbles: true }))); } catch (e) {} }
+
+// put near your utilities (top of file)
+function setNativeValue(el, value) {
+  if (!el) return false;
+  try {
+    // prefer the element prototype setter if available
+    const proto = Object.getPrototypeOf(el);
+    const desc = Object.getOwnPropertyDescriptor(proto, 'value') ||
+                 Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (desc && typeof desc.set === 'function') {
+      desc.set.call(el, value === null || value === undefined ? '' : String(value));
+    } else {
+      // fallback
+      el.value = value === null || value === undefined ? '' : String(value);
+    }
+    // dispatch the events frameworks listen for
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    el.focus && el.focus();
+    el.blur && el.blur();
+
+    return true;
+  } catch (e) {
+    try { el.value = value; } catch (e2) {}
+    return false;
+  }
+}
+
+function triggerAngularEvents(element) {
+  try {
+    ["input", "change", "blur"].forEach((type) =>
+      element.dispatchEvent(new Event(type, { bubbles: true }))
+    );
+  } catch (e) {}
+}
 
 // ---------- simple preprocessors ----------
 const preprocessors = {
@@ -147,7 +181,7 @@ async function handleFill(student, mapping) {
 
       // Text / textarea
       if (effectiveType === 'text' || tag === 'textarea' || effectiveType === 'textinput') {
-        el.value = val ?? '';
+        setNativeValue(el, val ?? '');
         triggerAngularEvents(el);
         dlog('Set text value', field.name, '=', val);
 
@@ -159,7 +193,10 @@ async function handleFill(student, mapping) {
         for (const opt of el.options) {
           try {
             if (opt.value == targetVal || opt.text.trim() == String(val).trim()) {
-              el.value = opt.value; matched = true; break;
+              el.value = opt.value;
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              matched = true; break;
             }
           } catch (e) {}
         }
@@ -906,6 +943,47 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     try {
       if (!message || !message.type) { sendResponse({ status: 'bad-request' }); return; }
 
+      /* if (message.type === 'fill') {
+        const res = await handleFill(message.student, message.mapping);
+        sendResponse(res);
+        return;
+      } */
+      
+      // --- handle 'fill' message (fill form using mapping + student) ---
+      if (message && message.type === 'fill') {
+        try {
+          const student = message.student || {};
+          const mapping = message.mapping || {};
+          // handleFill is defined earlier in content.js and returns {status:'filled'} normally
+          const res = await handleFill(student, mapping);
+          sendResponse && sendResponse(res);
+        } catch (err) {
+          console.error('[content] fill error', err);
+          sendResponse && sendResponse({ status: 'error', message: String(err) });
+        }
+        return true; // indicate async sendResponse
+      }
+
+      // --- handle 'scrape' message (scrape row using mapping.resultRowSelector) ---
+      if (message && message.type === 'scrape') {
+        try {
+          const mapping = message.mapping || {};
+          const profileName = message.profileName || null;
+          const res = await handleScrape(mapping, profileName);
+          sendResponse && sendResponse(res);
+        } catch (err) {
+          console.error('[content] scrape error', err);
+          sendResponse && sendResponse({ status: 'error', message: String(err) });
+        }
+        return true;
+      }
+
+      if (message.type === 'fillTest') {
+        const res = await handleFill(message.student, message.mapping);
+        sendResponse({ status: 'ok', detail: res });
+        return;
+      }
+      
       // builder start
       if (message && message.type === 'startSelectorBuilder') {
         const _lastStartContext = { profile: message.profile || null, fieldIndex: (typeof message.fieldIndex === 'number' ? message.fieldIndex : null), target: (message.target || 'selector') };
@@ -947,7 +1025,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return true;
       }
 
-      // other message types like fill/scrape should be handled by existing functions in your content.js
       // If you removed them here, ensure your extension re-adds or keeps them.
       if (message.type === 'scrapeTest') {
         const mapping = message.mapping;

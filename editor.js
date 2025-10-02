@@ -101,7 +101,7 @@ function renderFields(profile) {
           <input class="ffrom" value="${escapeHtml(f.from||'')}" placeholder="student JSON key" style="margin-top:6px;" />
         </div>
         <div class="col">
-          <input class="fsel" value="${(Array.isArray(f.selector) ? f.selector.join(', ') : (f.selector || ''))}" placeholder="selectors (comma)" />
+          <input class="fsel" value="${(Array.isArray(f.selector) ? f.selector.join(', ') : (f.selector || '')).replace(/"/g, '&quot;')}" placeholder="selectors (comma)" />
           <div class="field-actions">
             <button class="builderBtn">Builder</button>
             <button class="testBtn">Test match</button>

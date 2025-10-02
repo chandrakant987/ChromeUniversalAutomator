@@ -1,7 +1,6 @@
 [
   {
-    "stream": "SCIENCE",
-    "subjects": ["Biology","Chemistry"]
+    "roll": "12"
   },
   {
     "facility":"Yes",
